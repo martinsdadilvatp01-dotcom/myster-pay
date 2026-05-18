@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYSTER PAY — Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="layout-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">MYSTER<span>PAY</span></div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item"><a href="#" class="sidebar-link active">Dashboard</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">Transações</a></li>
+                <li class="sidebar-item"><a href="#" onclick="openDepositModal()" class="sidebar-link">Depósito</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">Taxas operacionais</a></li>
+                <li class="sidebar-item"><a href="#suporte-section" class="sidebar-link">Suporte Técnico</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-link" style="color: var(--erro)">Sair da Conta</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-info">Painel Financeiro</div>
+                <div class="user-profile">
+                    <div class="avatar" id="avatar-letters">US</div>
+                    <span id="username-display">Usuário</span>
+                </div>
+            </header>
+
+            <section class="hero-section">
+                <h1 id="welcome-message">Olá, seu futuro digital começa aqui.</h1>
+                <p>Monitore suas movimentações financeiras em tempo real com liquidez instantânea.</p>
+                <div class="action-group">
+                    <button class="btn-primary" onclick="openDepositModal()">Depositar via PIX</button>
+                </div>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Saldo Disponível</div>
+                    <div class="stat-value" id="balance-value">R$ 0,00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Entradas (Mês)</div>
+                    <div class="stat-value" style="color: var(--sucesso)">R$ 0,00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Saídas (Mês)</div>
+                    <div class="stat-value" style="color: var(--erro)">R$ 0,00</div>
+                </div>
+            </section>
+
+            <section class="section-card">
+                <div class="section-title">Últimas Transações</div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>ID Transação</th>
+                                <th>Tipo</th>
+                                <th>Valor</th>
+                                <th>Data</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-log">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: var(--texto-secundario);">Nenhuma transação efetuada até o momento.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section-card" id="suporte-section">
+                <div class="section-title">Suporte ao Cliente</div>
+                <p style="color: var(--texto-secundario); font-size: 14px;" id="support-text">
+                    Carregando canais de atendimento...
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="pix-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Gerar Depósito via PIX</h3>
+                <button class="btn-close" onclick="closeDepositModal()">&times;</button>
+            </div>
+            <div id="modal-step-form">
+                <div class="form-group">
+                    <label>Valor do Depósito (R$)</label>
+                    <input type="number" id="deposit-amount" step="0.01" placeholder="0,00">
+                </div>
+                <div class="form-group">
+                    <label>Seu CPF / CNPJ</label>
+                    <input type="text" id="deposit-doc" placeholder="000.000.000-00">
+                </div>
+                <button class="btn-primary" onclick="executePixGeneration()">Gerar Código QR</button>
+            </div>
+            <div id="modal-step-result" style="display: none; text-align: center;">
+                <div class="qr-container">
+                    <img id="res-qr-img" src="" alt="QR Code PIX">
+                </div>
+                <div class="copia-cola-box">
+                    <input type="text" id="res-copia-cola" readonly>
+                    <button class="btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="copyPixCode()">Copiar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

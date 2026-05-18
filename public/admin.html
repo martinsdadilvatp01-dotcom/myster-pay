@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYSTER PAY — Admin Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="layout-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-brand">MYSTER<span>CORE</span></div>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item"><a href="#" class="sidebar-link active">Visão Geral</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">Gestão de Usuários</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">PIX Logs</a></li>
+                <li class="sidebar-item"><a href="#" class="sidebar-link">Ajustes de Taxas</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <a href="index.html" class="sidebar-link" style="color: var(--erro)">Sair do Admin</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="page-info">MysterPay Admin Terminal v1.0</div>
+                <div class="user-profile">
+                    <div class="avatar" style="background: var(--erro)">AD</div>
+                    <span>System Admin</span>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">PIX Solicitados</div>
+                    <div class="stat-value" id="adm-pix-gerados">342</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">PIX Liquidados</div>
+                    <div class="stat-value" id="adm-pix-aprovados" style="color: var(--sucesso)">219</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Clientes Registrados</div>
+                    <div class="stat-value" id="adm-usuarios">1,402</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Taxas Processadas</div>
+                    <div class="stat-value" id="adm-taxas" style="color: var(--neon-cyan)">R$ 14.890,20</div>
+                </div>
+            </section>
+
+            <div class="row-form">
+                <section class="section-card">
+                    <div class="section-title">Modificar Saldo Disponível</div>
+                    <div class="form-group">
+                        <label>Identificador do Usuário</label>
+                        <input type="text" id="credit-user" placeholder="Ex: silas_myster">
+                    </div>
+                    <div class="form-group">
+                        <label>Novo Valor Total (R$)</label>
+                        <input type="number" id="credit-amount" step="0.01" placeholder="0.00">
+                    </div>
+                    <button class="btn-primary" onclick="updateUserBalance()">Gravar Saldo no Sistema</button>
+                </section>
+
+                <section class="section-card">
+                    <div class="section-title">Análise Cadastral Avançada</div>
+                    <div class="form-group">
+                        <label>E-mail do Cliente</label>
+                        <input type="email" id="approve-email" placeholder="cliente@provedor.com">
+                    </div>
+                    <button class="btn-primary" style="background: linear-gradient(135deg, var(--sucesso) 0%, #00a040 100%); box-shadow: 0 4px 15px rgba(0,230,118,0.2);" onclick="approveClientProfile()">Liberar Acesso Instantâneo</button>
+                </section>
+            </div>
+
+            <section class="section-card">
+                <div class="section-title">Gerenciar Canais de Suporte do Front-end</div>
+                <div class="form-group">
+                    <label>Texto Informativo de Contato (Exibido aos usuários)</label>
+                    <input type="text" id="support-config-text" placeholder="E-mail: contato@mysterpay.com | Telegram: @MysterPaySupport">
+                </div>
+                <button class="btn-secondary" onclick="updateSupportInfo()">Atualizar Canal de Suporte</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin-panel.js"></script>
+</body>
+</html>
